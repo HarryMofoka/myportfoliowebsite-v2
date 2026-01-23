@@ -1,0 +1,9 @@
+{
+  "complierOptions" : {
+    "baseUrl": ".",
+    "paths": {
+      "#*": ["src/#"]
+    }
+  },
+  "include": ["src"]
+}
