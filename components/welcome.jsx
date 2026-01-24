@@ -67,7 +67,7 @@ const setupTextHover = (container, type) => {
             const distance = Math.abs(mouseX - letterCenter);
 
             // Gaussian-like falloff for smooth effect
-            const intensity = Math.exp(-(distance ** 2) / 2000);
+            const intensity = Math.exp(-(distance ** 2) / 15000);
 
             animateLetter(
                 letter,
