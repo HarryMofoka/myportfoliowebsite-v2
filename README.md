@@ -1,16 +1,31 @@
-# React + Vite
+# Harry Mofoka — macOS Interactive Portfolio (`myportfoliowebsite-v2`)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A macOS-inspired interactive developer portfolio built with **React 19**, **Vite 7**, **Tailwind CSS v4**, **GSAP**, and **Day.js**.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Draggable Multi-Window Desktop:** Open, focus, minimize, maximize, drag, and close (`Escape`) 8 interactive windows (`Finder`, `Safari`, `Terminal`, `Contact`, `Resume`, `Photos`, `TxtFile`, `ImgFile`).
+- **Interactive Menu Bar & Magnifying Dock:** Live 1-second menu bar clock, light/dark window theme toggle, GSAP dock magnification, and responsive mobile app launcher.
+- **Authentic Portfolio Content:** Showcases Harry Mofoka's real projects (`NextOS`, `CryptoWave`, `Kalm-LMS`), skills terminal, GitHub/LinkedIn/Instagram links, and embedded downloadable `Resume.pdf`.
+- **Accessibility & SEO:** Screen-reader-safe hero typography (`aria-label` + `aria-hidden`), semantic `<button>` controls, `prefers-reduced-motion` guards, and Open Graph / Twitter Card metadata.
 
-## React Compiler
+## Getting Started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+## Scripts
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start local Vite dev server |
+| `npm run lint` | Run ESLint across JS/JSX files |
+| `npm test` | Run automated Node test suite |
+| `npm run build` | Build production bundle into `dist/` |
+
+## Documentation & License
+
+- Architecture overview: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- License: [MIT](LICENSE)

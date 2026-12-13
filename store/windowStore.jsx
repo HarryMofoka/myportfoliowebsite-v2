@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useCallback } from "react";
+import { createContext, useContext, useState, useCallback, useRef } from "react";
 import { INITIAL_Z_INDEX, WINDOW_CONFIG } from "#constants";
 
 const WindowContext = createContext(null);
@@ -14,27 +14,24 @@ function createInitialWindows() {
 
 export function WindowProvider({ children }) {
   const [windows, setWindows] = useState(createInitialWindows);
-  const [nextZIndex, setNextZIndex] = useState(INITIAL_Z_INDEX + 1);
+  const nextZRef = useRef(INITIAL_Z_INDEX + 1);
   const [darkTheme, setDarkTheme] = useState(false);
 
   const openWindow = useCallback((windowKey, data = null) => {
-    setNextZIndex((z) => {
-      const targetZ = z + 1;
-      setWindows((prev) => {
-        const current = prev[windowKey];
-        if (!current) return prev;
-        return {
-          ...prev,
-          [windowKey]: {
-            ...current,
-            isOpen: true,
-            isMinimized: false,
-            zIndex: targetZ,
-            data: data ?? current.data,
-          },
-        };
-      });
-      return targetZ;
+    const targetZ = ++nextZRef.current;
+    setWindows((prev) => {
+      const current = prev[windowKey];
+      if (!current) return prev;
+      return {
+        ...prev,
+        [windowKey]: {
+          ...current,
+          isOpen: true,
+          isMinimized: false,
+          zIndex: targetZ,
+          data: data ?? current.data,
+        },
+      };
     });
   }, []);
 
@@ -79,17 +76,14 @@ export function WindowProvider({ children }) {
   }, []);
 
   const focusWindow = useCallback((windowKey) => {
-    setNextZIndex((z) => {
-      const targetZ = z + 1;
-      setWindows((prev) => {
-        const current = prev[windowKey];
-        if (!current) return prev;
-        return {
-          ...prev,
-          [windowKey]: { ...current, isMinimized: false, zIndex: targetZ },
-        };
-      });
-      return targetZ;
+    const targetZ = ++nextZRef.current;
+    setWindows((prev) => {
+      const current = prev[windowKey];
+      if (!current) return prev;
+      return {
+        ...prev,
+        [windowKey]: { ...current, isMinimized: false, zIndex: targetZ },
+      };
     });
   }, []);
 
@@ -115,6 +109,7 @@ export function WindowProvider({ children }) {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useWindowStore() {
   const ctx = useContext(WindowContext);
   if (!ctx) {
