@@ -1,18 +1,20 @@
-import { defineConfig } from 'vite'
+import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-import {resolve, dirname} from 'path';
-import {fileURLToPath} from 'url';
+import { resolve, dirname } from "path";
+import { fileURLToPath } from "url";
+
+const rootDir = dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
-    plugins: [react(), tailwindcss()],
-    resolve: {
-        alias: {
-            '#components' : resolve(dirname(fileURLToPath(import.meta.url)), 'components'),
-            '#constants' : resolve(dirname(fileURLToPath(import.meta.url)), 'constants'),
-            '#store' : resolve(dirname(fileURLToPath(import.meta.url)), 'store'),
-            '#hoc' : resolve(dirname(fileURLToPath(import.meta.url)), 'hoc'),
-            'windows' : resolve(dirname(fileURLToPath(import.meta.url)), 'windows'),
-        }
-    }
-})
+  plugins: [react(), tailwindcss()],
+  resolve: {
+    alias: {
+      "#components": resolve(rootDir, "components"),
+      "#constants": resolve(rootDir, "src/constants"),
+      "#store": resolve(rootDir, "store"),
+      "#hoc": resolve(rootDir, "hoc"),
+      "#windows": resolve(rootDir, "windows"),
+    },
+  },
+});

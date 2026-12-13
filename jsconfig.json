@@ -1,9 +1,16 @@
 {
-  "complierOptions" : {
+  "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "#*": ["src/#"]
+      "#components": ["components/index.js"],
+      "#components/*": ["components/*"],
+      "#constants": ["src/constants/index.js"],
+      "#constants/*": ["src/constants/*"],
+      "#store/*": ["store/*"],
+      "#hoc/*": ["hoc/*"],
+      "#windows": ["windows/index.js"],
+      "#windows/*": ["windows/*"]
     }
   },
-  "include": ["src"]
+  "include": ["src", "components", "store", "hoc", "windows"]
 }
