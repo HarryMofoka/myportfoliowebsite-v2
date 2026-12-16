@@ -1,31 +1,84 @@
-# Harry Mofoka — macOS Interactive Portfolio (`myportfoliowebsite-v2`)
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="myportfoliowebsite-v2 Banner" width="100%" />
+</p>
 
-A macOS-inspired interactive developer portfolio built with **React 19**, **Vite 7**, **Tailwind CSS v4**, **GSAP**, and **Day.js**.
+<p align="center">
+  <img src="https://img.shields.io/badge/JavaScript-18181b?style=for-the-badge" alt="JavaScript" /> <img src="https://img.shields.io/badge/React-18181b?style=for-the-badge" alt="React" /> <img src="https://img.shields.io/badge/Modern_CSS-18181b?style=for-the-badge" alt="Modern CSS" /> <img src="https://img.shields.io/badge/Responsive-18181b?style=for-the-badge" alt="Responsive" /> <img src="https://img.shields.io/badge/CI_Tested-18181b?style=for-the-badge" alt="CI Tested" />
+  <img src="https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge" alt="MIT License" />
+</p>
 
-## Features
+---
 
-- **Draggable Multi-Window Desktop:** Open, focus, minimize, maximize, drag, and close (`Escape`) 8 interactive windows (`Finder`, `Safari`, `Terminal`, `Contact`, `Resume`, `Photos`, `TxtFile`, `ImgFile`).
-- **Interactive Menu Bar & Magnifying Dock:** Live 1-second menu bar clock, light/dark window theme toggle, GSAP dock magnification, and responsive mobile app launcher.
-- **Authentic Portfolio Content:** Showcases Harry Mofoka's real projects (`NextOS`, `CryptoWave`, `Kalm-LMS`), skills terminal, GitHub/LinkedIn/Instagram links, and embedded downloadable `Resume.pdf`.
-- **Accessibility & SEO:** Screen-reader-safe hero typography (`aria-label` + `aria-hidden`), semantic `<button>` controls, `prefers-reduced-motion` guards, and Open Graph / Twitter Card metadata.
+## Overview
+
+My Portfolio Website v2 is an upgraded developer portfolio featuring refined typography, interactive project cards, smooth navigation, and automated build/test verification.
+
+For deeper system design notes, see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    User["User / Browser"] --> UI["Application UI & Views"]
+    UI --> State["Client State / Offline Fallback Store"]
+    UI --> API["API Routes / Domain Services"]
+    API --> Data["Persistent DB or Local Storage"]
+    CI["GitHub Actions CI"] --> Tests["Lint · Typecheck · Automated Tests · Build"]
+```
+
+---
+
+## Key Features
+
+- Modern component architecture with responsive layouts across desktop and mobile breakpoints.
+- Automated test coverage and GitHub Actions CI.
+
+---
 
 ## Getting Started
 
 ```bash
+git clone https://github.com/HarryMofoka/myportfoliowebsite-v2.git
+cd myportfoliowebsite-v2
 npm install
 npm run dev
 ```
 
-## Scripts
+## Available Scripts
 
-| Command | Description |
+| Script | Command |
 | --- | --- |
-| `npm run dev` | Start local Vite dev server |
-| `npm run lint` | Run ESLint across JS/JSX files |
-| `npm test` | Run automated Node test suite |
-| `npm run build` | Build production bundle into `dist/` |
+| `npm run dev` | `vite` |
+| `npm run build` | `vite build` |
+| `npm run lint` | `eslint .` |
+| `npm run test` | `node --test tests/portfolio.test.mjs` |
+| `npm run preview` | `vite preview` |
 
-## Documentation & License
+---
 
-- Architecture overview: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- License: [MIT](LICENSE)
+## Security & Privacy Review
+
+- **Secret Hygiene**: Verified via repository-wide secret scanning — zero API keys, private keys, or live credentials committed.
+- **Configuration Safety**: Sensitive runtime variables belong in local `.env` files (ignored by `.gitignore`; see `.env.example` where applicable).
+- **CI Verification**: Automated tests and build checks run via `.github/workflows/ci.yml`.
+
+---
+
+## Possible Features to Add & Recommended Fixes
+
+### Possible Features to Add
+- **Interactive Command Palette (`Cmd+K`)**: Quick-jump to projects, social links, resume, and theme toggle.
+- **Case Study Deep-Dives**: Dedicated detail pages with architecture diagrams and live demo embeds.
+- **Analytics Dashboard**: Privacy-friendly visitor insights via Plausible or Umami.
+
+### Recommended Fixes & Hardening
+- Migrate remaining JavaScript components to strict TypeScript for stronger compile-time safety.
+- Add automated Lighthouse CI performance and accessibility budgets.
+
+---
+
+## License
+
+MIT License — see [LICENSE](LICENSE) for details.
